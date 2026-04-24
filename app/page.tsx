@@ -5,6 +5,7 @@ import SummaryCards from '@/components/dashboard/SummaryCards';
 import SpendingChart from '@/components/dashboard/SpendingChart';
 import CategoryBreakdown from '@/components/dashboard/CategoryBreakdown';
 import RecentExpenses from '@/components/dashboard/RecentExpenses';
+import { exportToCSV } from '@/lib/utils';
 
 export default function DashboardPage() {
   const { expenses, isLoading } = useApp();
@@ -22,9 +23,17 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-        <p className="text-sm text-slate-500 mt-0.5">Your financial overview at a glance</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Your financial overview at a glance</p>
+        </div>
+        <button
+          onClick={() => exportToCSV(expenses)}
+          className="px-4 py-2 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition-colors"
+        >
+          Export Data
+        </button>
       </div>
 
       <SummaryCards expenses={expenses} />

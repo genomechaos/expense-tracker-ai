@@ -82,12 +82,12 @@ export function calcCategoryTotals(
 }
 
 export function exportToCSV(expenses: Expense[]): void {
-  const headers = ['Date', 'Description', 'Category', 'Amount'];
+  const headers = ['Date', 'Category', 'Amount', 'Description'];
   const rows = expenses.map(e => [
     e.date,
-    `"${e.description.replace(/"/g, '""')}"`,
     e.category,
     e.amount.toFixed(2),
+    `"${e.description.replace(/"/g, '""')}"`,
   ]);
   const csvContent = [headers, ...rows].map(r => r.join(',')).join('\n');
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
