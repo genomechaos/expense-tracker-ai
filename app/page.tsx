@@ -1,13 +1,17 @@
 'use client';
 
+import { useState } from 'react';
+import { Cloud } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
 import SummaryCards from '@/components/dashboard/SummaryCards';
 import SpendingChart from '@/components/dashboard/SpendingChart';
 import CategoryBreakdown from '@/components/dashboard/CategoryBreakdown';
 import RecentExpenses from '@/components/dashboard/RecentExpenses';
+import CloudExportDrawer from '@/components/cloud-export/CloudExportDrawer';
 
 export default function DashboardPage() {
   const { expenses, isLoading } = useApp();
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   if (isLoading) {
     return (
@@ -22,9 +26,18 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-        <p className="text-sm text-slate-500 mt-0.5">Your financial overview at a glance</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+          <p className="text-sm text-slate-500 mt-0.5">Your financial overview at a glance</p>
+        </div>
+        <button
+          onClick={() => setDrawerOpen(true)}
+          className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 rounded-lg transition-all shadow-sm"
+        >
+          <Cloud size={15} />
+          Export Hub
+        </button>
       </div>
 
       <SummaryCards expenses={expenses} />
@@ -39,6 +52,12 @@ export default function DashboardPage() {
       </div>
 
       <RecentExpenses expenses={expenses} limit={6} />
+
+      <CloudExportDrawer
+        isOpen={drawerOpen}
+        onClose={() => setDrawerOpen(false)}
+        expenses={expenses}
+      />
     </div>
   );
 }
