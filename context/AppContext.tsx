@@ -149,9 +149,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const openAddModal = useCallback(() => setIsAddModalOpen(true), []);
   const closeAddModal = useCallback(() => setIsAddModalOpen(false), []);
 
-  const filteredExpenses = useMemo(() => {
+  const searchFiltered = useMemo(() => {
     let result = [...expenses];
-
     if (filters.search) {
       const q = filters.search.toLowerCase();
       result = result.filter(
@@ -160,29 +159,27 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
           e.category.toLowerCase().includes(q)
       );
     }
-
     if (filters.category !== 'All') {
       result = result.filter(e => e.category === filters.category);
     }
-
     if (filters.dateFrom) {
       result = result.filter(e => e.date >= filters.dateFrom);
     }
-
     if (filters.dateTo) {
       result = result.filter(e => e.date <= filters.dateTo);
     }
+    return result;
+  }, [expenses, filters.search, filters.category, filters.dateFrom, filters.dateTo]);
 
-    result.sort((a, b) => {
+  const filteredExpenses = useMemo(() => {
+    return [...searchFiltered].sort((a, b) => {
       let cmp = 0;
       if (filters.sortBy === 'date') cmp = a.date.localeCompare(b.date);
       else if (filters.sortBy === 'amount') cmp = a.amount - b.amount;
       else if (filters.sortBy === 'category') cmp = a.category.localeCompare(b.category);
       return filters.sortOrder === 'asc' ? cmp : -cmp;
     });
-
-    return result;
-  }, [expenses, filters]);
+  }, [searchFiltered, filters.sortBy, filters.sortOrder]);
 
   return (
     <AppContext.Provider

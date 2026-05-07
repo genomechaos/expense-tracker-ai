@@ -49,9 +49,9 @@ export const EXPORT_TEMPLATES: ExportTemplate[] = [
     badge: 'bg-rose-100 text-rose-700',
     filter: expenses => {
       const year = new Date().getFullYear().toString();
-      return [...expenses]
-        .filter(e => e.date.startsWith(year))
-        .sort((a, b) => a.category.localeCompare(b.category) || b.date.localeCompare(a.date));
+      return structuredClone(expenses)
+        .filter((e: Expense) => e.date.startsWith(year))
+        .sort((a: Expense, b: Expense) => a.category.localeCompare(b.category) || b.date.localeCompare(a.date));
     },
   },
   {
@@ -63,9 +63,9 @@ export const EXPORT_TEMPLATES: ExportTemplate[] = [
     badge: 'bg-sky-100 text-sky-700',
     filter: expenses => {
       const month = getTodayString().slice(0, 7);
-      return [...expenses]
-        .filter(e => e.date.startsWith(month))
-        .sort((a, b) => b.date.localeCompare(a.date));
+      return structuredClone(expenses)
+        .filter((e: Expense) => e.date.startsWith(month))
+        .sort((a: Expense, b: Expense) => b.date.localeCompare(a.date));
     },
   },
   {
@@ -76,7 +76,7 @@ export const EXPORT_TEMPLATES: ExportTemplate[] = [
     format: 'json',
     badge: 'bg-violet-100 text-violet-700',
     filter: expenses =>
-      [...expenses].sort((a, b) => a.category.localeCompare(b.category) || b.amount - a.amount),
+      structuredClone(expenses).sort((a: Expense, b: Expense) => a.category.localeCompare(b.category) || b.amount - a.amount),
   },
   {
     id: 'full-backup',
@@ -85,7 +85,7 @@ export const EXPORT_TEMPLATES: ExportTemplate[] = [
     icon: '💾',
     format: 'json',
     badge: 'bg-emerald-100 text-emerald-700',
-    filter: expenses => [...expenses].sort((a, b) => b.date.localeCompare(a.date)),
+    filter: expenses => structuredClone(expenses).sort((a: Expense, b: Expense) => b.date.localeCompare(a.date)),
   },
 ];
 

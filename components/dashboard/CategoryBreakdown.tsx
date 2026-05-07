@@ -52,24 +52,30 @@ export default function CategoryBreakdown({ expenses }: CategoryBreakdownProps) 
         </div>
       ) : (
         <div className="flex flex-col sm:flex-row items-center gap-6">
-          <ResponsiveContainer width={160} height={160}>
-            <PieChart>
-              <Pie
-                data={data}
-                cx="50%"
-                cy="50%"
-                innerRadius={50}
-                outerRadius={75}
-                paddingAngle={2}
-                dataKey="value"
-              >
-                {data.map(entry => (
-                  <Cell key={entry.name} fill={entry.color} stroke="none" />
-                ))}
-              </Pie>
-              <Tooltip content={<CustomTooltip />} />
-            </PieChart>
-          </ResponsiveContainer>
+          <div
+            className="w-full sm:w-40 h-40 shrink-0"
+            role="img"
+            aria-label="Pie chart showing spending breakdown by category"
+          >
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={data}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={50}
+                  outerRadius={75}
+                  paddingAngle={2}
+                  dataKey="value"
+                >
+                  {data.map(entry => (
+                    <Cell key={entry.name} fill={entry.color} stroke="none" />
+                  ))}
+                </Pie>
+                <Tooltip content={<CustomTooltip />} />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
 
           <div className="flex-1 space-y-2 w-full">
             {data.slice(0, 5).map(entry => {

@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Expense Tracker AI
+
+A personal expense tracking web app built with Next.js 16 and React 19. Track spending, visualize trends, and export your data — all stored locally in the browser.
+
+## Features
+
+- **Dashboard** — monthly spending bar chart, category breakdown, summary cards, and recent transactions
+- **Expense management** — add, edit, and delete expenses with category, date, amount, and description
+- **Filtering & sorting** — search by keyword, filter by category or date range, sort by date/amount/category
+- **Cloud Export Hub** — export to CSV, JSON, or printable PDF using pre-built templates (Tax Report, Monthly Summary, Category Analysis, Full Backup); cloud integrations for Google Sheets, Drive, Dropbox, OneDrive, Notion, and Email
+- **Scheduled exports** — configure daily/weekly/monthly auto-exports
+- **No backend required** — all data persists in `localStorage`; sample data is seeded on first load
+
+## Tech Stack
+
+| Layer | Library |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19, Tailwind CSS 4 |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Language | TypeScript 5 |
+
+## Project Structure
+
+```
+expense-tracker-ai/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx            # Dashboard
+│   └── expenses/page.tsx   # Expenses list
+├── components/
+│   ├── cloud-export/       # Export Hub drawer
+│   ├── dashboard/          # Chart, category breakdown, summary cards
+│   ├── expenses/           # Expense list, form, filters, item
+│   ├── layout/             # Navbar, add expense modal
+│   └── ui/                 # Badge, Modal, ConfirmDialog
+├── context/
+│   └── AppContext.tsx       # Global state (expenses, filters, modal)
+├── lib/
+│   ├── cloudExportUtils.ts  # Export builders (CSV/JSON/PDF), templates, cloud integrations
+│   └── utils.ts             # Date helpers, currency formatting, ID generation
+├── types/
+│   └── expense.ts           # Expense, Category, ExpenseFilters types
+└── constants/
+    └── categories.ts        # Category list
+```
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The app seeds sample expenses across the past three months on first load.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # serve production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Data Model
 
-## Learn More
+```ts
+interface Expense {
+  id: string;
+  amount: number;
+  category: 'Food' | 'Transportation' | 'Entertainment' | 'Shopping' | 'Bills' | 'Other';
+  description: string;
+  date: string;        // YYYY-MM-DD
+  createdAt: string;   // ISO timestamp
+  updatedAt: string;
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+Data is stored under the `expense-tracker-v1` key in `localStorage`. Clearing site data resets the app to sample data.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Active Development
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This repo uses Git worktrees for parallel feature development:
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Worktree | Branch | Feature |
+|---|---|---|
+| `expense-tracker-ai` | `feature-data-export-v3` | Cloud Export Hub (current) |
+| `expense-tracker-export` | `feature/data-export` | Data export system (CSV, PDF, JSON) |
+| `expense-tracker-analytics` | `feature/analytics-dashboard` | Analytics dashboard (charts, insights, trends) |

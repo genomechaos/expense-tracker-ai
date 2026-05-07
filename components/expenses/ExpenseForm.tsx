@@ -44,6 +44,7 @@ export default function ExpenseForm({ initial, onSubmit, onCancel, submitLabel =
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function touch(field: string) {
     setTouched(prev => ({ ...prev, [field]: true }));
@@ -57,7 +58,7 @@ export default function ExpenseForm({ initial, onSubmit, onCancel, submitLabel =
     }
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const allTouched: Record<string, boolean> = {};
     (Object.keys(form) as (keyof ExpenseFormData)[]).forEach(k => (allTouched[k] = true));
@@ -65,7 +66,12 @@ export default function ExpenseForm({ initial, onSubmit, onCancel, submitLabel =
     const errs = validate(form);
     setErrors(errs);
     if (Object.keys(errs).length === 0) {
-      onSubmit(form);
+      setIsSubmitting(true);
+      try {
+        await onSubmit(form);
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   }
 
@@ -186,9 +192,12 @@ export default function ExpenseForm({ initial, onSubmit, onCancel, submitLabel =
         </button>
         <button
           type="submit"
-          className="flex-1 py-2.5 px-4 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm"
+          disabled={isSubmitting}
+          className={`flex-1 py-2.5 px-4 text-sm font-medium text-white rounded-lg transition-colors shadow-sm ${
+            isSubmitting ? 'bg-indigo-400 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700'
+          }`}
         >
-          {submitLabel}
+          {isSubmitting ? 'Saving…' : submitLabel}
         </button>
       </div>
     </form>

@@ -74,6 +74,7 @@ export default function ExpenseFiltersBar({
           <button
             onClick={() => onChange({ sortOrder: filters.sortOrder === 'asc' ? 'desc' : 'asc' })}
             title={`Sort ${filters.sortOrder === 'asc' ? 'descending' : 'ascending'}`}
+            aria-label={`Sort ${filters.sortOrder === 'asc' ? 'descending' : 'ascending'}`}
             className="px-3 py-2 text-sm rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-mono"
           >
             {filters.sortOrder === 'asc' ? '↑' : '↓'}

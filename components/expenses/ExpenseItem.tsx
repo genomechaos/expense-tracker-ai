@@ -34,6 +34,7 @@ export default function ExpenseItem({ expense, onEdit, onDelete }: ExpenseItemPr
           onClick={() => onEdit(expense)}
           className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 transition-colors"
           title="Edit expense"
+          aria-label={`Edit ${expense.description}`}
         >
           <Pencil size={15} />
         </button>
@@ -41,6 +42,7 @@ export default function ExpenseItem({ expense, onEdit, onDelete }: ExpenseItemPr
           onClick={() => onDelete(expense)}
           className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
           title="Delete expense"
+          aria-label={`Delete ${expense.description}`}
         >
           <Trash2 size={15} />
         </button>
